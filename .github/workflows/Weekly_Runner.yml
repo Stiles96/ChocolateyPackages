@@ -18,4 +18,6 @@ jobs:
 
       - name: Run DXLog Update
         shell: powershell
+        env:
+          CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_APIKEY }}
         run: ./DXLog/UpdatePackage.ps1
