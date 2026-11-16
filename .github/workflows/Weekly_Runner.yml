@@ -1,0 +1,21 @@
+name: Check and Deploy Packages
+
+on:
+  schedule:
+    # Läuft jeden Montag um 06:00 Uhr UTC (07:00 Uhr MEZ / 08:00 Uhr MESZ)
+    - cron: '0 6 * * 1'
+  # Ermöglicht dir, den Workflow jederzeit auch manuell im GitHub-Tab "Actions" zu starten
+  workflow_dispatch:
+
+jobs:
+  run-script:
+    # Falls dein Skript nur auf Windows läuft, ändere dies zu: windows-latest
+    runs-on: windows-latest
+
+    steps:
+      - name: Clone Repo
+        uses: actions/checkout@v4
+
+      - name: Run DXLog Update
+        shell: powershell
+        run: ./DXLog/UpdatePackage.ps1
