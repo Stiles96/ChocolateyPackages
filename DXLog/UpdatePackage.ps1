@@ -1,6 +1,7 @@
 $BaseURL = "https://dxlog.net/sw/files/";
 $AppName = "DXLog";
 $Basedir = "DXLog";
+$apikey = $env:CHOCOLATEY_API_KEY
 
 function Read-Xml 
 {
@@ -89,5 +90,12 @@ if ($latestVersion -ne $currentVersion)
     Set-Content $installScriptPath $content
 
     choco pack $nuspecfile -out $Basedir
-    ../autopush.ps1 $nugetpack;
+    if ($apikey)
+    {
+        ../actionpush.ps1 $nugetpack -ApiKey $apikey;
+    }
+    else
+    {
+        ../autopush.ps1 $nugetpack;
+    }
 }
