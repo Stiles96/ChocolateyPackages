@@ -55,7 +55,16 @@ $currentVersion = $xml.package.metadata.version
 $currentnugetpack = $($Basedir + "\" + $AppName + "." + $currentVersion + ".nupkg")
 Write-Host "Current version: $currentVersion"
 
-$html = curl $BaseURL -UseBasicParsing
+try
+{
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    $headers = @{ "User-Agent" = "Mozilla/5.0 (Windows NT 10.0; Win64; x64)" }
+    $html = Invoke-WebRequest -Uri $BaseURL -UseBasicParsing -Headers $headers;
+}
+catch
+{
+    throw "Failed to download HTML content from '$BaseURL': $($_.Exception.Message)"
+}
 
 # Parse the HTML to extract the MSI file name and version
 $msiMatch = $html.Content | Select-String -Pattern 'DXLog\.net-(\d+\.\d+\.\d+)\.msi'
