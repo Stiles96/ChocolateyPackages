@@ -82,6 +82,7 @@ else
 
 if ($latestVersion -ne $currentVersion)
 {
+    "version=$latestVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
     Remove-Item $currentnugetpack -Force -Confirm:$false;
     $xml.package.metadata.version = $latestVersion;
     $nugetpack = $($Basedir + "\" + $AppName + "." + $latestVersion + ".nupkg")
@@ -107,4 +108,8 @@ if ($latestVersion -ne $currentVersion)
     {
         ../autopush.ps1 $nugetpack;
     }
+}
+else
+{
+    "version=''" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 }
