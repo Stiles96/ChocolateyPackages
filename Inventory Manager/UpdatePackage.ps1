@@ -1,6 +1,5 @@
 $Basedir = "Inventory Manager";
 $AppName = "inventorymanager";
-$RepoFolder = "\\Zuhause.local\data\GPO\Programme\chocolatey.server\App_Data\Packages\";
 
 function Read-Xml 
 {
