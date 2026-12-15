@@ -1,5 +1,6 @@
 $Basedir = "Inventory Manager";
 $AppName = "inventorymanager";
+$apikey = $env:CHOCOLATEY_API_KEY
 
 function Read-Xml 
 {
@@ -44,11 +45,13 @@ function Write-XML
     }
 }
 
-$nuspecfile = $($Basedir + "\" + $AppName + ".nuspec")
+cd $PSScriptRoot;
 
+$nuspecfile = $($Basedir + "\" + $AppName + ".nuspec")
 $xml = Read-Xml -FilePath $nuspecfile
 
 $currentVersion = $xml.package.metadata.version
+$currentnugetpack = $($Basedir + "\" + $AppName + "." + $currentVersion + ".nupkg")
 Write-Host "Current version: $currentVersion"
 
 $latestVersion = (curl "https://inventorymanager.westeurope.cloudapp.azure.com/version.txt" -UseBasicParsing).Content;
