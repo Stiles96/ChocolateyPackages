@@ -33,7 +33,7 @@ jobs:
         shell: powershell
         env:
           CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_APIKEY }}
-        run: ./Inventory Manager/UpdatePackage.ps1
+        run: '& "./Inventory Manager/UpdatePackage.ps1"'
 
       - name: Commit and push changes
         shell: powershell
