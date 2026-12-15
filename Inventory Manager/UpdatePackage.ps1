@@ -56,10 +56,23 @@ $latestVersion = (curl "https://inventorymanager.westeurope.cloudapp.azure.com/v
 
 if ($latestVersion -ne $currentVersion)
 {
+    "version=$latestVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+    Remove-Item $currentnugetpack -Force -Confirm:$false;
     $xml.package.metadata.version = $latestVersion;
+    $nugetpack = $($Basedir + "\" + $AppName + "." + $latestVersion + ".nupkg")
     Write-XML -FilePath $nuspecfile -doc $xml
 
-    $nugetpack = $($Basedir + "\" + $AppName + "." + $latestVersion + ".nupkg")
     choco pack $nuspecfile -out $Basedir
-    Copy-Item $nugetpack $RepoFolder
+    if ($apikey)
+    {
+        choco push $nugetpack --source="https://choco.he-it.eu:447/chocolatey" --api-key=$apikey
+    }
+    else
+    {
+        ../autopush.ps1 $nugetpack;
+    }
+}
+else
+{
+    "version=''" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
 }
