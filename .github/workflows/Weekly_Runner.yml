@@ -21,24 +21,54 @@ jobs:
 
       - name: Run DXLog Update
         id: dxlog
+        continue-on-error: true
         shell: powershell
         env:
           CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_APIKEY }}
         run: ./DXLog/UpdatePackage.ps1
+
+      - name: Run Inventorymanager Update
+        id: inventorymanager
+        continue-on-error: true
+        shell: powershell
+        env:
+          CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_APIKEY }}
+        run: ./Inventory Manager/UpdatePackage.ps1
 
       - name: Commit and push changes
         shell: powershell
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@https://github.com"
-          
-          if (git status --porcelain) 
+
+          if (git status --porcelain)
           {
+            $updates = @()
+            
+            $dxlogVer = "${{ steps.dxlog.outputs.version }}"
+            if (-not [string]::IsNullOrWhiteSpace($dxlogVer)) {
+              $updates += "DXLog to v$dxlogVer"
+            }
+
+           $inventorymanagerVer = "${{ steps.inventorymanager.outputs.version }}"
+            if (-not [string]::IsNullOrWhiteSpace($dxlogVer)) {
+              $updates += "Inventorymanager to v$inventorymanagerVer"
+            }
+
+            if ($updates.Count -gt 0) 
+            {
+              $commitMsg = "chore(packages): update " + ($updates -join ", ")
+            }
+            else
+            {
+              $commitMsg = "chore(packages): automated weekly package updates"
+            }
+
             git add .
-            git commit -m "chore(DXLog): update to v${{ steps.dxlog.outputs.version }}"
-            echo "Updated to version ${{ steps.dxlog.outputs.version }}"
+            git commit -m "$commitMsg"
+            Write-Host "Committed: $commitMsg"
             git push
-          } 
+          }
           else
           {
             Write-Host "No version change. Skipping commit and push."
