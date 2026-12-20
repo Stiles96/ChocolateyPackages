@@ -35,6 +35,14 @@ jobs:
           CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_APIKEY }}
         run: '& "./Inventory Manager/UpdatePackage.ps1"'
 
+      - name: Run WLAN Guest Users Update
+        id: wlanguestusers
+        continue-on-error: true
+        shell: powershell
+        env:
+          CHOCOLATEY_API_KEY: ${{ secrets.CHOCOLATEY_APIKEY }}
+        run: '& "./WLAN Guest Users/UpdatePackage.ps1"'
+
       - name: Commit and push changes
         shell: powershell
         run: |
@@ -50,9 +58,14 @@ jobs:
               $updates += "DXLog to v$dxlogVer"
             }
 
-           $inventorymanagerVer = "${{ steps.inventorymanager.outputs.version }}"
-            if (-not [string]::IsNullOrWhiteSpace($dxlogVer)) {
+            $inventorymanagerVer = "${{ steps.inventorymanager.outputs.version }}"
+            if (-not [string]::IsNullOrWhiteSpace($inventorymanagerVer)) {
               $updates += "Inventorymanager to v$inventorymanagerVer"
+            }
+
+            $wlanguestusersVer = "${{ steps.wlanguestusers.outputs.version }}"
+            if (-not [string]::IsNullOrWhiteSpace($wlanguestusersVer)) {
+              $updates += "WLAN Guest Users to v$wlanguestusersVer"
             }
 
             if ($updates.Count -gt 0) 
