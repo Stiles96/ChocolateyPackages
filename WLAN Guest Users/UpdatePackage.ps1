@@ -1,5 +1,6 @@
 $Basedir = "WLAN Guest Users";
 $AppName = "WLANGuestUsers";
+$apikey = $env:CHOCOLATEY_API_KEY
 
 function Read-Xml 
 {
