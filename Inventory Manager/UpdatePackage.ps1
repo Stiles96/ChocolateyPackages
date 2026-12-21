@@ -54,7 +54,7 @@ $currentVersion = $xml.package.metadata.version
 $currentnugetpack = $($Basedir + "\" + $AppName + "." + $currentVersion + ".nupkg")
 Write-Host "Current version: $currentVersion"
 
-$latestVersion = (curl "https://inventorymanager.westeurope.cloudapp.azure.com/version.txt" -UseBasicParsing).Content;
+$latestVersion = ((curl "https://inventorymanager.westeurope.cloudapp.azure.com/version.txt" -UseBasicParsing).Content).Trim();
 
 if ($latestVersion -ne $currentVersion)
 {
