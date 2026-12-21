@@ -53,7 +53,7 @@ $currentVersion = $xml.package.metadata.version
 $currentnugetpack = $($Basedir + "\" + $AppName + "." + $currentVersion + ".nupkg")
 Write-Host "Current version: $currentVersion"
 
-$latestVersion = (curl "https://wiki.he-it.eu/public-uploads/WLANGuestUsersVersion.txt" -UseBasicParsing).Content;
+$latestVersion = ((curl "https://wiki.he-it.eu/public-uploads/WLANGuestUsersVersion.txt" -UseBasicParsing).Content).Trim();
 
 if ($latestVersion -ne $currentVersion)
 {
