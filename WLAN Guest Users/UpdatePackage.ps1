@@ -45,6 +45,7 @@ function Write-XML
     }
 }
 
+cd $PSScriptRoot;
 $nuspecfile = $($Basedir + "\" + $AppName + ".nuspec")
 $xml = Read-Xml -FilePath $nuspecfile
 
