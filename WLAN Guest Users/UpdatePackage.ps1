@@ -58,7 +58,7 @@ $latestVersion = (curl "https://wiki.he-it.eu/public-uploads/WLANGuestUsersVersi
 if ($latestVersion -ne $currentVersion)
 {
     "version=$latestVersion" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
-    Remove-Item $currentnugetpack -Force -Confirm:$false;
+    Remove-Item $currentnugetpack -Force -Confirm:$false -ErrorAction SilentlyContinue;
     $xml.package.metadata.version = $latestVersion;
     Write-XML -FilePath $nuspecfile -doc $xml
     $nugetpack = $($Basedir + "\" + $AppName + "." + $latestVersion + ".nupkg")
