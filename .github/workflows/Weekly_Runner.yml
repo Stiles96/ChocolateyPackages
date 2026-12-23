@@ -19,6 +19,23 @@ jobs:
       - name: Clone Repo
         uses: actions/checkout@v4
 
+      - name: Install Internal Certificates
+        shell: pwsh
+        run: |
+          $rootPath = "$env:TEMP\zuhause-root-ca.cer"
+          Set-Content -Path $rootPath -Value @"
+          ${{ secrets.CERT_ZUHAUSE_ROOT_CA }}
+          "@
+          Import-Certificate -FilePath $rootPath -CertStoreLocation Cert:\LocalMachine\Root
+      
+          $interPath = "$env:TEMP\zuhause-ca.cer"
+          Set-Content -Path $interPath -Value @"
+          ${{ secrets.CERT_ZUHAUSE_CA }}
+          "@
+          Import-Certificate -FilePath $interPath -CertStoreLocation Cert:\LocalMachine\CA
+      
+          Remove-Item $rootPath, $interPath
+
       - name: Run DXLog Update
         id: dxlog
         continue-on-error: true
