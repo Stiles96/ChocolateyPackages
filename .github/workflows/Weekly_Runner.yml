@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install Internal Certificates
-        shell: pwsh
+        shell: powershell
         run: |
           $rootPath = "$env:TEMP\zuhause-root-ca.cer"
           Set-Content -Path $rootPath -Value @"
